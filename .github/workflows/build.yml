@@ -15,6 +15,9 @@ jobs:
           channel: stable
       - run: flutter create --org com.nabil --project-name stop_alert --platforms android .
       - run: flutter pub get
+      - name: Fix old plugin SDK versions
+        run: |
+          find $HOME/.pub-cache -name build.gradle -path '*android*' -exec sed -i -E 's/compileSdk(Version)?[ =]+[0-9]+/compileSdk 36/' {} +
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
